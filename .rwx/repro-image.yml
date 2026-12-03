@@ -1,0 +1,8 @@
+base:
+  image: ubuntu:24.04
+  config: none
+
+tasks:
+  # Modifies a file from the base image in place, so overlayfs copies it up.
+  - key: image
+    run: echo "REPRO=1" >> /etc/environment

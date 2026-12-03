@@ -1,0 +1,15 @@
+on:
+  cli:
+    init:
+      ref: ""
+
+base:
+  call: ${{ run.dir }}/repro-base.yml
+  target: image
+  config: none
+  init:
+    ref: ${{ init.ref }}
+
+tasks:
+  - key: check
+    run: cat /etc/environment
